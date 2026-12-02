@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Forex Institute | Learn. Trade. Grow.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#060B1A;color:#fff}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px;letter-spacing:1px}.logo span{color:#FFC107}
+.btn{background:#FFC107;color:#000;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:14px}
+.hero{padding:40px 20px 20px;text-align:center;background:linear-gradient(180deg,#0A1430 0%,#060B1A 100%)}
+.hero img{width:230px;height:230px;object-fit:cover;border-radius:50%;border:4px solid #FFC107;box-shadow:0 0 0 8px rgba(255,193,7,.15),0 20px 50px rgba(0,0,0,.5)}
+.hero h1{font-size:34px;line-height:1.1;margin:22px 0 10px}.hero h1 span{color:#FFC107}
+.hero p{color:#CBD5E1;line-height:1.6;font-size:15px;max-width:520px;margin:0 auto}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.badges span{background:#131E3D;border:1px solid #2A3A65;padding:7px 12px;border-radius:999px;font-size:12px}
+.section{padding:28px 20px;max-width:900px;margin:0 auto}
+.section h2{font-size:24px;margin-bottom:6px}.section h2 span{color:#FFC107}
+.sub{color:#94A3B8;font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:#0F1833;border:1px solid #23325E;border-radius:18px;padding:18px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{color:#94A3B8;font-size:13px;line-height:1.5}
+.price{font-size:22px;font-weight:900;color:#FFC107;margin:10px 0 2px}
+.price small{color:#94A3B8;font-size:12px;font-weight:400}
+.card a{display:block;text-align:center;background:#fff;color:#000;padding:10px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:12px;font-size:14px}
+.card.featured{background:#FFC107;color:#000;border-color:#FFC107}.card.featured p{color:#333}.card.featured a{background:#000;color:#fff}
+.ai{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#000;border-radius:20px;padding:22px}
+.ai input{width:100%;padding:13px;border-radius:12px;border:none;margin-top:14px;outline:none}
+.founder{background:#0F1833;border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center}
+.founder img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #FFC107}
+.founder p{color:#CBD5E1;font-size:14px;line-height:1.6}
+footer{text-align:center;padding:24px;color:#64748B;font-size:12px}
+/* ADDED: Institute background behind hero - does not remove anything */
+.hero{position:relative;overflow:hidden}
+.hero-bg{
+position:absolute;top:0;left:0;right:0;bottom:0;
+background: linear-gradient(180deg, rgba(6,11,26,0.65) 0%, rgba(6,11,26,0.92) 70%, #060B1A 100%), url('institute.jpg') center / cover no-repeat;
+z-index:0;
+}
+.hero > *{position:relative;z-index:2}
+/* FIX: Make institute cover FULL hero header */
+.hero{
+min-height: 560px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.hero-bg{
+position: absolute !important;
+inset: 0 !important;
+width: 100% !important;
+height: 100% !important;
+background:
+linear-gradient(180deg, rgba(6,11,26,0.82) 0%, rgba(6,11,26,0.92) 45%, rgba(6,11,26,0.99) 80%, #060B1A 100%),
+url('institute.jpg') center center / cover no-repeat !important;
+opacity: 1 !important;
+z-index: 0 !important;
+}
+/* ADDED: Make GFI feel ALIVE */
+@keyframes floatUp{0%{opacity:0;transform:translateY(30px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulseGlow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,193,7,.5)}50%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(255,193,7,0)}}
+@keyframes popIn{0%{transform:scale(.9);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+
+/* 1. All sections pop in when page loads */
+.section{animation:floatUp .7s ease both}
+.section:nth-child(2){animation-delay:.1s}
+.section:nth-child(3){animation-delay:.2s}
+.section:nth-child(4){animation-delay:.3s}
+
+/* 2. Cards pop when mouse comes */
+.card, .course-card, .ai, .hero img{
+transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover, .course-card:hover{
+transform:translateY(-8px) scale(1.03) !important;
+box-shadow:0 20px 40px rgba(0,0,0,.35) !important;
+cursor:pointer;
+}
+
+/* 3. Hero picture gently breathes */
+.hero img{animation:pulseGlow 3s ease-in-out infinite}
+
+/* 4. Buttons bounce */
+.btn, button{
+transition:transform .2s ease;
+}
+.btn:hover, button:hover{
+transform:scale(1.07) !important;
+}
+.btn:active{transform:scale(.96)}
+
+/* 5. Badges pop */
+.badges span{animation:popIn .5s ease both}
+.badges span:nth-child(2){animation-delay:.15s}
+.badges span:nth-child(3){animation-delay:.3s}
+.badges span:nth-child(4){animation-delay:.45s}
+</style>
+</head>
+<body>
+
+<header><div class="logo">GFI <span>• GLOBAL FOREX INSTITUTE</span></div><a class="btn" href="#courses">Join Now</a></header>
+
+<div class="hero">
+    <div class="hero-bg"></div>
+<!-- REPLACE src with Sandile Shezi picture -->
+<img src="sandile.jpg" alt="Sandile Shezi">
+<h1>Learn To Trade.<br><span>Build Wealth For Africa.</span></h1>
+<p>South Africa's most trusted Forex Institute. Founded by Sandile Shezi. From beginner to funded trader — courses, mentorship, community and live trading in one place.</p>
+<div class="badges"><span>⭐ 4.8/5 Rated</span><span>👥 50,000+ Students</span><span>🇿🇦 Founded in Durban, SA</span><span>🏆 Global Forex Institute Foundation</span></div>
+<a class="btn" href="#courses" style="display:inline-block;margin-top:6px">Start Learning — From R499</a>
+<p style="font-size:12px;margin-top:10px;color:#64748B">PayFast • Yoco • Ozow • Capitec Pay • EFT</p>
+</div>
+
+<div class="section" id="courses">
+<h2>Learn <span>GFI University</span></h2>
+<p class="sub">Structured courses, not random YouTube videos. From zero to funded.</p>
+<div class="grid">
+<div class="card"><h3>🟢 Beginner Forex Course</h3><p>What is Forex, how to read charts, risk management, your first demo trade. 6 weeks.</p><div class="price">R499 <small>/ once-off</small></div><a href="#">Enroll Now</a></div>
+<div class="card featured"><h3>🔥 Complete Trader Program</h3><p>Beginner + Intermediate + Advanced + Live Trading + Mentorship. Most popular.</p><div class="price" style="color:#000">R2,999 <small>/ once-off</small></div><a href="#">Enroll — Save 40%</a></div>
+<div class="card"><h3>📈 Advanced & Price Action</h3><p>Smart Money, Supply & Demand, Live London & NY sessions.</p><div class="price">R1,499 <small>/ once-off</small></div><a href="#">Enroll Now</a></div>
+<div class="card"><h3>🏦 Funded Trader Challenge Prep</h3><p>Pass FTMO / prop firm challenges with our proven plan + coaching.</p><div class="price">R1,999 <small>/ once-off</small></div><a href="#">Join Prep</a></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Trade <span>Live With Mentors</span></h2>
+<p class="sub">Don't trade alone. Trade with GFI mentors every day.</p>
+<div class="grid">
+<div class="card"><h3>📡 Daily Live Trading</h3><p>London Open + NY Open live on Zoom. See real trades, real reasoning.</p></div>
+<div class="card"><h3>💬 Private Community</h3><p>50,000+ traders sharing analysis, wins, and accountability.</p></div>
+<div class="card"><h3>🎓 1-on-1 Mentorship</h3><p>Personal mentor reviews your trades weekly.</p></div>
+<div class="card"><h3>📜 Certificate</h3><p>Get a GFI Certificate after completion — share it on LinkedIn.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Meet The <span>Founder</span></h2>
+<div class="founder">
+<img src="sandile.jpg" alt="Sandile">
+<div><b>Sandile Shezi  Founder & CEO, Global Forex Institute</b><p>From selling muffins in Durban to building one of Africa's biggest trading institutes. His mission: teach Africa to trade, not gamble. Through the GFI Foundation, he funds education for underprivileged youth.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Follow <span>GFI Everywhere</span></h2>
+<p class="sub">Join 50,000+ traders learning daily. One click, you're in the community.</p>
+<div class="grid">
+<div class="card" style="text-align:center">
+<h3>📸 Instagram</h3>
+<p>@globalforexinstitute<br>Daily charts, student wins, behind-the-scenes</p>
+<a href="https://instagram.com/globalforexinstitute" target="_blank">Follow on Instagram</a>
+</div>
+<div class="card" style="text-align:center">
+<h3>▶️ YouTube</h3>
+<p>Global Forex Institute<br>Free lessons, live trading, Sandile Shezi interviews</p>
+<a href="https://youtube.com/@GlobalForexInstitute" target="_blank">Subscribe on YouTube</a>
+</div>
+<div class="card" style="text-align:center">
+<h3>🎵 TikTok</h3>
+<p>@globalforexinstitute<br>60-sec trading tips that go viral</p>
+<a href="https://tiktok.com/@globalforexinstitute" target="_blank">Follow on TikTok</a>
+</div>
+<div class="card" style="text-align:center">
+<h3>💬 WhatsApp Community</h3>
+<p>GFI Traders Group<br>Signals, live calls, accountability</p>
+<a href="#" style="background:#25D366;color:#fff">Join WhatsApp Group</a>
+</div>
+<div class="card" style="text-align:center">
+<h3>📘 Facebook</h3>
+<p>Global Forex Institute<br>Events, Foundation updates, student stories</p>
+<a href="https://facebook.com/globalforexinstitute" target="_blank">Like on Facebook</a>
+</div>
+<div class="card" style="text-align:center">
+<h3>🐦 X / Twitter</h3>
+<p>@GFI_Trading<br>Market news, London Open updates</p>
+<a href="https://x.com" target="_blank">Follow on X</a>
+</div>
+</div>
+
+<div style="background:#0F1833;border:1px solid #23325E;border-radius:18px;padding:20px;margin-top:16px;text-align:center">
+<h3 style="font-size:18px">🔥 50,000+ Traders • 4.8/5 Rating • Est. Durban, SA</h3>
+<p style="color:#94A3B8;font-size:13px;margin-top:6px">Follow today, start learning tomorrow. Your first free lesson is waiting on YouTube.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="ai">
+<h2>GFI AI Assistant</h2>
+<p>Ask anything about Forex, GFI courses, or trading psychology.</p>
+<div id="chatBox" style="background:#fff;border-radius:12px;padding:14px;margin-top:14px;min-height:80px;color:#111;font-size:14px;line-height:1.6;text-align:left">Hi, I'm GFI AI 👋 Ask me: "How much is the course?" or "What is lot size?" or "When is live trading?"</div>
+<input id="aiInput" placeholder="Ask GFI AI: When is the next course?">
+<p style="font-size:12px;margin-top:10px">Press Enter to ask.</p>
+</div>
+</div>
+
+<script>
+const input = document.getElementById('aiInput');
+const box = document.getElementById('chatBox');
+input.addEventListener('keypress', function(e){
+if(e.key === 'Enter'){
+let q = input.value.toLowerCase();
+let answer = "Great question! At GFI, we teach that step-by-step in the Complete Trader Program. You get live mentorship + community. Want me to show you the courses?";
+if(q.includes('price') || q.includes('cost') || q.includes('how much') || q.includes('r499') || q.includes('course')) answer = "💰 GFI Courses: Beginner R499, Complete Trader Program R2,999 (most popular - save 40%), Advanced R1,499, Funded Prep R1,999. You can pay with PayFast, Yoco, Ozow or Capitec Pay.";
+if(q.includes('lot')) answer = "📏 Lot Size: 1 standard lot = 100,000 units. 0.01 lot = micro lot = ~R1.80 per pip on EUR/USD. In GFI Beginner Course we teach you to risk only 1% per trade.";
+if(q.includes('live') || q.includes('trading') || q.includes('when')) answer = "📡 Live Trading: Every weekday - London Open 10am SAST + NY Open 3:30pm SAST on Zoom with GFI mentors. Free for Complete Program students.";
+if(q.includes('sandile') || q.includes('founder') || q.includes('who')) answer = "👨🏾 Sandile Shezi is the Founder & CEO of Global Forex Institute. From selling muffins in Durban to building one of Africa's biggest trading institutes.";
+if(q.includes('join') || q.includes('sign') || q.includes('enroll') || q.includes('start')) answer = "✅ To join: 1. Choose a course above 2. Pay with PayFast/Yoco/Ozow 3. You get instant access + WhatsApp community invite. Start with Beginner R499 if you're new.";
+if(q.includes('hi') || q.includes('hello') || q.includes('hey')) answer = "👋 Hey! Welcome to GFI. Ask me about courses, prices, live trading, or lot size.";
+box.innerHTML = "<b>You:</b> " + input.value + "<br><br><b>GFI AI:</b> " + answer;
+input.value = "";
+}
+});
+</script>
+
+<footer>© 2026 Global Forex Institute. PayFast • Yoco • Ozow • Capitec Pay<br>Built by CAISY</footer>
+
+<script>
+// ADDED: Sections come alive when you scroll to them
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.style.animation = 'none';
+e.target.offsetHeight; // restart
+e.target.style.animation = 'floatUp .7s ease both';
+}
+});
+},{threshold:0.2});
+sections.forEach(s=>observer.observe(s));
+
+</body>
+</html>
